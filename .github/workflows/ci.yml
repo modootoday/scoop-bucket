@@ -17,7 +17,7 @@ jobs:
     name: validate manifests & URLs
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Validate JSON schema, policy, and archive reachability
         run: python3 scripts/validate-manifests.py --check-urls
 
@@ -26,7 +26,7 @@ jobs:
     needs: validate
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install manifests with Scoop and verify binaries
         shell: pwsh
         run: |
@@ -34,8 +34,20 @@ jobs:
           if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
             Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
           }
-          scoop install ./bucket/arks.json
+          $shims = Join-Path $env:USERPROFILE "scoop\shims"
+          if ($env:PATH -notlike "*$shims*") {
+            $env:PATH = "$shims;$env:PATH"
+          }
+          $arksManifest = (Resolve-Path ".\bucket\arks.json").Path
+          scoop install $arksManifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           arks --version
-          scoop install ./bucket/specfold.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $specfoldManifest = (Resolve-Path ".\bucket\specfold.json").Path
+          scoop install $specfoldManifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           spec --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           specfold --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
