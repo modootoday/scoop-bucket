@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Report (Private)
+    url: https://github.com/modootoday/scoop-bucket/security/advisories/new
+    about: Report manifest integrity or workflow security issues privately.
+  - name: modootoday Discussions
+    url: https://github.com/modootoday/scoop-bucket/discussions
+    about: Ask packaging questions or discuss Windows Scoop support.

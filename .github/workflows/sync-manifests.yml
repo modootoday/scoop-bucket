@@ -1,0 +1,40 @@
+name: sync-manifests
+
+on:
+  schedule:
+    - cron: "45 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    name: Sync upstream modootoday Scoop manifests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check upstream releases and render updates
+        run: |
+          python3 scripts/sync-manifests.py
+          python3 scripts/validate-manifests.py --check-urls
+      - name: Open pull request if manifests changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "All Scoop manifests are up to date."
+            exit 0
+          fi
+          BRANCH="sync/manifests-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add bucket/ README.md
+          git commit -m "chore(bucket): sync upstream modootoday releases"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore(bucket): sync upstream modootoday releases" \
+            --body "Automated zero-secret pull-based sync from official modootoday GitHub Releases."

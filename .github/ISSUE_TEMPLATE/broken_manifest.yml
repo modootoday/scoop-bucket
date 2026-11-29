@@ -1,0 +1,17 @@
+name: Broken Scoop Manifest or Checksum Issue
+description: Report a broken Scoop install, checksum mismatch, or architecture issue
+labels: ["bug"]
+body:
+  - type: input
+    id: manifest
+    attributes:
+      label: Manifest name
+      placeholder: "arks or specfold"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: PowerShell command and error output
+    validations:
+      required: true

@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate manifests & URLs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate JSON schema, policy, and archive reachability
+        run: python3 scripts/validate-manifests.py --check-urls
+
+  scoop-smoke:
+    name: scoop install smoke (windows-2025)
+    needs: validate
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install manifests with Scoop and verify binaries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+            Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+          }
+          scoop install ./bucket/arks.json
+          arks --version
+          scoop install ./bucket/specfold.json
+          spec --version
+          specfold --version
