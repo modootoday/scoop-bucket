@@ -1,13 +1,18 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Native Rust Git-compatible revision CLI, daemon, forge client, and self-hosted server",
   "homepage": "https://modootoday.github.io/arks/",
   "license": "Apache-2.0 OR MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/modootoday/arks/releases/download/v1.1.0/arks-x86_64-pc-windows-msvc.zip",
-      "hash": "5b5b76bc132d53f35138f75138aabbc6dc7c423be57386e5b7c0c1443671cb86",
+      "url": "https://github.com/modootoday/arks/releases/download/v1.2.0/arks-x86_64-pc-windows-msvc.zip",
+      "hash": "a7718fc505e5b1a379900e586e1168be997ef449bb0e61df1f3a82e94beca736",
       "extract_dir": "arks-x86_64-pc-windows-msvc"
+    },
+    "arm64": {
+      "url": "https://github.com/modootoday/arks/releases/download/v1.2.0/arks-aarch64-pc-windows-msvc.zip",
+      "hash": "fc62c4ac48a8fc42b942ffb1e47fe2ac76b1d3dd56f29eb584c9cfda7c922224",
+      "extract_dir": "arks-aarch64-pc-windows-msvc"
     }
   },
   "bin": "arks.exe",
@@ -22,6 +27,13 @@
           "url": "https://github.com/modootoday/arks/releases/download/v$version/SHA256SUMS"
         },
         "extract_dir": "arks-x86_64-pc-windows-msvc"
+      },
+      "arm64": {
+        "url": "https://github.com/modootoday/arks/releases/download/v$version/arks-aarch64-pc-windows-msvc.zip",
+        "hash": {
+          "url": "https://github.com/modootoday/arks/releases/download/v$version/SHA256SUMS"
+        },
+        "extract_dir": "arks-aarch64-pc-windows-msvc"
       }
     }
   }
