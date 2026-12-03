@@ -35,8 +35,8 @@ scoop update arks specfold
 
 | Manifest | Binaries | Version | Architectures | Description | Docs |
 |----------|----------|---------|---------------|-------------|------|
-| [`arks`](bucket/arks.json) | `arks.exe` | `1.3.12` | `64bit`, `arm64` | Native Rust Git-compatible revision CLI, daemon, forge client, and self-hosted server (latest GA line) | [arks.build](https://arks.build/) |
-| [`arks1`](bucket/arks1.json) | `arks.exe`, `arks1` | `1.3.12` | `64bit`, `arm64` | Pinned `1.x` GA LTS maintenance line of `arks` (coexists side-by-side with `arks`) | [arks.build](https://arks.build/) |
+| [`arks`](bucket/arks.json) | `arks.exe` | `2.0.0` | `64bit`, `arm64` | Native Rust Git-compatible revision CLI, daemon, forge client, and self-hosted server (latest GA line) | [arks.build](https://arks.build/) |
+| [`arks1`](bucket/arks1.json) | `arks.exe`, `arks1` | `1.3.13` | `64bit`, `arm64` | Pinned `1.x` GA LTS maintenance line of `arks` (coexists side-by-side with `arks`) | [arks.build](https://arks.build/) |
 | [`specfold`](bucket/specfold.json) | `spec.exe`, `specfold.exe` | `0.11.0` | `64bit` | Repository design, planning, and maintenance CLI for humans and AI agents | [specfold.build](https://specfold.build) |
 
 > **Using macOS or Linux?** Install modootoday CLI tools via our official Homebrew tap: [`modootoday/homebrew-tap`](https://github.com/modootoday/homebrew-tap).
