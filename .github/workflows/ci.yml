@@ -38,10 +38,18 @@ jobs:
           if ($env:PATH -notlike "*$shims*") {
             $env:PATH = "$shims;$env:PATH"
           }
+          $arks1Manifest = (Resolve-Path ".\bucket\arks1.json").Path
+          scoop install $arks1Manifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          arks1 --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
           $arksManifest = (Resolve-Path ".\bucket\arks.json").Path
           scoop install $arksManifest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           arks --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          arks1 --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           $specfoldManifest = (Resolve-Path ".\bucket\specfold.json").Path
